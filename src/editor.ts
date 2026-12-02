@@ -88,10 +88,7 @@ export class SelectColumnEditor implements EditorBase {
     // column data
     private data: SelectConfig,
     // to save changes
-    private saveCallback: (
-      value: any,
-      preventFocus?: boolean,
-    ) => void,
+    private saveCallback: (value: any, preventFocus?: boolean) => void,
     // to close editor, if focusNext true, after close editor focus on next cell
     // private closeCallback: (focusNext?: boolean) => void
   ) {}
@@ -137,15 +134,14 @@ export class SelectColumnEditor implements EditorBase {
       value: val,
       onChanged: ({ detail }: CustomEvent<ChangeValue>) => {
         // object field mapping has to be preserved
-        const preventFocus =
-          detail.originalEvent?.code == 'Tab' ? true : false;
+        const preventFocus = detail.originalEvent?.code == 'Tab' ? true : false;
         if (typeof detail.val === 'object') {
           this.saveCallback(detail.val.value, preventFocus);
           // mapping by array strings
         } else {
           this.saveCallback(detail.val, preventFocus);
         }
-      }
+      },
     });
   }
 }

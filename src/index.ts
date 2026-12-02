@@ -11,7 +11,9 @@ function defineDropdownElements() {
   if (dropdownDefined || typeof customElements === 'undefined') {
     return;
   }
-  console.warn('Defining revo-dropdown element for select column editor. If you are using a framework, consider importing the dropdown component from @revolist/revo-dropdown to avoid this warning and reduce bundle size.');
+  console.warn(
+    'Defining revo-dropdown element for select column editor. If you are using a framework, consider importing the dropdown component from @revolist/revo-dropdown to avoid this warning and reduce bundle size.',
+  );
   defineRevoDropdown();
   dropdownDefined = true;
 }
