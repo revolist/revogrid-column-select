@@ -19,10 +19,7 @@ const common = {
     globalObject: 'globalThis',
     umdNamedDefine: true,
   },
-  externals: [
-    '@revolist/revogrid',
-    /^@revolist\/revogrid\//,
-  ],
+  externals: ['@revolist/revogrid', /^@revolist\/revogrid\//],
   resolve: {
     extensions: ['.tsx', '.ts', '.js'],
   },
@@ -41,26 +38,29 @@ const common = {
   },
 };
 
-module.exports = [{
-  ...common,
-  plugins: createPlugins(),
-  output: {
-    path: path.resolve(__dirname, '../dist'),
-    filename: '[name].umd.cjs',
-    library: libraryName,
-    libraryTarget: 'umd',
-    globalObject: 'globalThis',
-    umdNamedDefine: true,
+module.exports = [
+  {
+    ...common,
+    plugins: createPlugins(),
+    output: {
+      path: path.resolve(__dirname, '../dist'),
+      filename: '[name].umd.cjs',
+      library: libraryName,
+      libraryTarget: 'umd',
+      globalObject: 'globalThis',
+      umdNamedDefine: true,
+    },
   },
-}, {
-  ...common,
-  plugins: createPlugins(),
-  output: {
-    path: path.resolve(__dirname, '../dist'),
-    filename: '[name].mjs',
-    libraryTarget: 'module',
+  {
+    ...common,
+    plugins: createPlugins(),
+    output: {
+      path: path.resolve(__dirname, '../dist'),
+      filename: '[name].mjs',
+      libraryTarget: 'module',
+    },
+    experiments: {
+      outputModule: true, // Enables experimental support for ESM output
+    },
   },
-  experiments: {
-    outputModule: true // Enables experimental support for ESM output
-  },
-}];
+];
