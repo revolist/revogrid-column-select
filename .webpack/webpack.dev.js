@@ -5,17 +5,17 @@ const { CleanWebpackPlugin } = require('clean-webpack-plugin');
 module.exports = {
   mode: 'development',
   entry: {
-    app: './public/index.ts'
+    app: './public/index.ts',
   },
   devtool: 'inline-source-map',
   devServer: {
-    port: 3332
+    port: 3332,
   },
   output: {
     path: path.resolve(__dirname, '../distServe'),
     filename: '[name].js',
     libraryTarget: 'umd',
-    umdNamedDefine: true
+    umdNamedDefine: true,
   },
   plugins: [
     new CleanWebpackPlugin({ cleanStaleWebpackAssets: false }),
@@ -23,17 +23,17 @@ module.exports = {
       title: 'Development',
       template: './public/index.html',
       appMountId: 'app',
-      "exJs": [ 
+      exJs: [
         '<script type="text/javascript" src="dist/index.js"></script>',
         // '<script type="module" src="http://localhost:3333/build/revo-dropdown.esm.js"></script>'
       ],
     }),
   ],
   resolve: {
-    extensions: [ '.tsx', '.ts', '.js' ],
+    extensions: ['.tsx', '.ts', '.js'],
     alias: {
       '@revolist/revo-dropdown': path.resolve(__dirname, '../revodropdown'),
-    }
+    },
   },
   module: {
     rules: [

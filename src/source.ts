@@ -45,7 +45,7 @@ export function findSelectOption(
   value: any,
   column: SelectConfig['column'],
 ) {
-  return source.find(option => getSelectOptionValue(option, column) == value);
+  return source.find((option) => getSelectOptionValue(option, column) == value);
 }
 
 export function resolveSelectLabel(
